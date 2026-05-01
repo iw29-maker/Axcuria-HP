@@ -1,0 +1,24 @@
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Suspension bridge -->
+  <!-- Two towers -->
+  <line x1="36" y1="100" x2="36" y2="40" stroke="#1B2A4F" stroke-width="4" stroke-linecap="round"/>
+  <line x1="104" y1="100" x2="104" y2="40" stroke="#1B2A4F" stroke-width="4" stroke-linecap="round"/>
+  <!-- Tower tops -->
+  <polygon points="32,40 40,40 36,32" fill="#1B2A4F"/>
+  <polygon points="100,40 108,40 104,32" fill="#1B2A4F"/>
+  <!-- Main suspension cable curves -->
+  <path d="M 36 40 Q 70 92 104 40" stroke="#1B2A4F" stroke-width="3" fill="none"/>
+  <!-- Vertical suspender lines -->
+  <line x1="48" y1="62" x2="48" y2="100" stroke="#1B2A4F" stroke-width="2"/>
+  <line x1="58" y1="78" x2="58" y2="100" stroke="#1B2A4F" stroke-width="2"/>
+  <line x1="70" y1="84" x2="70" y2="100" stroke="#1B2A4F" stroke-width="2"/>
+  <line x1="82" y1="78" x2="82" y2="100" stroke="#1B2A4F" stroke-width="2"/>
+  <line x1="92" y1="62" x2="92" y2="100" stroke="#1B2A4F" stroke-width="2"/>
+  <!-- Bridge deck -->
+  <line x1="14" y1="100" x2="126" y2="100" stroke="#1B2A4F" stroke-width="4" stroke-linecap="round"/>
+  <!-- Water lines below -->
+  <path d="M 18 114 Q 28 110 38 114 T 58 114 T 78 114 T 98 114 T 122 114"
+        stroke="#1B2A4F" stroke-width="2" fill="none"/>
+  <path d="M 18 122 Q 28 118 38 122 T 58 122 T 78 122 T 98 122 T 122 122"
+        stroke="#1B2A4F" stroke-width="2" fill="none" opacity="0.6"/>
+</svg>

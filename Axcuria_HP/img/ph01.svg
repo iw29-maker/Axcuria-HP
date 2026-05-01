@@ -1,0 +1,25 @@
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Brain/AI chip icon -->
+  <rect x="40" y="40" width="60" height="60" rx="6" stroke="#1B2A4F" stroke-width="3" fill="none"/>
+  <rect x="52" y="52" width="36" height="36" rx="2" fill="#1B2A4F"/>
+  <text x="70" y="76" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">AI</text>
+  <!-- chip pins -->
+  <line x1="50" y1="40" x2="50" y2="28" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="62" y1="40" x2="62" y2="28" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="78" y1="40" x2="78" y2="28" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="40" x2="90" y2="28" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="50" y1="100" x2="50" y2="112" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="62" y1="100" x2="62" y2="112" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="78" y1="100" x2="78" y2="112" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="100" x2="90" y2="112" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="40" y1="50" x2="28" y2="50" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="40" y1="62" x2="28" y2="62" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="40" y1="78" x2="28" y2="78" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="40" y1="90" x2="28" y2="90" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="50" x2="112" y2="50" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="62" x2="112" y2="62" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="78" x2="112" y2="78" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="90" x2="112" y2="90" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round"/>
+  <!-- Sparkle accent -->
+  <path d="M 116 20 L 118 28 L 126 30 L 118 32 L 116 40 L 114 32 L 106 30 L 114 28 Z" fill="#1B2A4F"/>
+</svg>

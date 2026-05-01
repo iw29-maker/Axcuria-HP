@@ -1,0 +1,15 @@
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Globe with arrows -->
+  <circle cx="70" cy="70" r="42" stroke="#1B2A4F" stroke-width="3" fill="none"/>
+  <ellipse cx="70" cy="70" rx="42" ry="14" stroke="#1B2A4F" stroke-width="2.5" fill="none"/>
+  <ellipse cx="70" cy="70" rx="42" ry="28" stroke="#1B2A4F" stroke-width="2.5" fill="none"/>
+  <ellipse cx="70" cy="70" rx="14" ry="42" stroke="#1B2A4F" stroke-width="2.5" fill="none"/>
+  <ellipse cx="70" cy="70" rx="28" ry="42" stroke="#1B2A4F" stroke-width="2.5" fill="none"/>
+  <!-- Connection arrows around the globe -->
+  <path d="M 122 70 A 52 52 0 0 0 70 18" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <polygon points="70,18 64,14 64,22" fill="#1B2A4F"/>
+  <path d="M 18 70 A 52 52 0 0 0 70 122" stroke="#1B2A4F" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <polygon points="70,122 76,126 76,118" fill="#1B2A4F"/>
+  <!-- Pin at center marker -->
+  <circle cx="70" cy="70" r="4" fill="#1B2A4F"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg width="394" height="251" viewBox="0 0 394 251" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Axcuria-themed faded watermark: 2x2 cube grid pattern -->
+  <defs>
+    <linearGradient id="ctop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3D5485" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#26345C" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="cleft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B2A4F" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0A1428" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="cright" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#26345C" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1B2A4F" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+  <!-- Big central isometric 2x2 cube cluster (faded watermark) -->
+  <g transform="translate(127 30) scale(4.2)">
+    <g transform="translate(8 4)">
+      <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+      <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+      <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+    </g>
+    <g transform="translate(28 4)">
+      <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+      <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+      <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+    </g>
+    <g transform="translate(8 24)">
+      <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+      <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+      <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+    </g>
+    <g transform="translate(28 24)">
+      <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+      <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+      <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+    </g>
+    <circle cx="44" cy="20" r="1.5" fill="#B8975A" opacity="0.4"/>
+  </g>
+</svg>

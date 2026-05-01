@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <defs>
+    <linearGradient id="ctop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3D5485"/>
+      <stop offset="100%" stop-color="#26345C"/>
+    </linearGradient>
+    <linearGradient id="cleft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B2A4F"/>
+      <stop offset="100%" stop-color="#0A1428"/>
+    </linearGradient>
+    <linearGradient id="cright" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#26345C"/>
+      <stop offset="100%" stop-color="#1B2A4F"/>
+    </linearGradient>
+  </defs>
+  <!-- 4 isometric cubes in 2x2 grid, optically centered in 40x40 -->
+  <g transform="translate(4 0)">
+    <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+    <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+    <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+  </g>
+  <g transform="translate(20 0)">
+    <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+    <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+    <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+  </g>
+  <g transform="translate(4 16)">
+    <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+    <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+    <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+  </g>
+  <g transform="translate(20 16)">
+    <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+    <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+    <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+  </g>
+</svg>

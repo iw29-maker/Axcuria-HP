@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axcuria | AI Strategy & Technology</title>
+  <meta name="description" content="Axcuria — AI開発を中核に、海外進出、シリコンバレー、M&Aをワンストップで支援するグローバル・グロース・スタジオ。">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/dist.css">
+  <link rel="stylesheet" href="styles/addon.css">
+  <link rel="stylesheet" href="styles/local-fixes.css">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Rajdhani&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Tailwind elements -->
+  <script src="libs/jquery.min.js"></script>
+  
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="libs/swiper.min.css" />
+
+
+  <!-- foe Dev Tailwind CDN -->
+  <script>window.tailwind = window.tailwind || {};</script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Shippori Mincho', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+<!-- AOS -->
+  <link rel="stylesheet" href="libs/aos.css" />
+
+  <style>
+    body {
+      font-family: 'Noto Serif', 'Yu Mincho', 'Hiragino Mincho ProN', 'Hiragino Mincho Pro', 'Times New Roman', serif;
+    }
+
+    .sans {
+      font-family: 'Noto Sans', 'Yu Gothic', 'Hiragino Sans', 'Meiryo', sans-serif;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+  </style>
+
+  <style>
+    /* Loading curtain — gentle, smooth fade */
+    #loading {
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100vw;
+      height: 100vh;
+      background-color: #fff;
+      transition:
+        opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #loading.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Intro logo: ONLY transform changes during the flight.
+       transform-origin stays fixed at 50% 50% (default) so the browser
+       can smoothly interpolate scale + translate without origin shift. */
+    #intro-logo {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      /* Initial: centered at viewport center, scaled up for intro impact */
+      transform: translate(-50%, -50%) scale(2.5);
+      transform-origin: 50% 50%;
+      /* Long, decelerating curve for a natural "settle" */
+      transition: transform 1.4s cubic-bezier(0.32, 0.72, 0, 1);
+      pointer-events: none;
+      /* GPU acceleration for buttery-smooth motion */
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .intro-mark {
+      width: 220px;
+      height: 60px;
+      display: block;
+    }
+    /* Cubes assemble (opacity-only — DO NOT use CSS transform on the SVG <g>
+       because that would override the SVG transform="translate(...)" attribute
+       and collapse all cubes to the same point) */
+    .icube { opacity: 0; }
+    .icube-1 { animation: cubeFade 0.75s cubic-bezier(0.25, 0.1, 0.25, 1) 0.35s forwards; }
+    .icube-2 { animation: cubeFade 0.75s cubic-bezier(0.25, 0.1, 0.25, 1) 0.65s forwards; }
+    .icube-3 { animation: cubeFade 0.75s cubic-bezier(0.25, 0.1, 0.25, 1) 0.95s forwards; }
+    .icube-4 { animation: cubeFade 0.75s cubic-bezier(0.25, 0.1, 0.25, 1) 1.25s forwards; }
+    .igold   { opacity: 0; animation: cubeFade 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 1.65s forwards; }
+    .ltext   { opacity: 0; animation: cubeFade 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) 1.80s forwards; }
+    @keyframes cubeFade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Hide the real header logo while the intro is playing */
+    body:not(.intro-done) header img[alt="Axcuria"] { visibility: hidden; }
+
+    /* Content fade-in — smooth and gentle */
+    .fade-in {
+      opacity: 0;
+      transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .fade-in.visible { opacity: 1; }
+
+    /* ============================================================
+       HERO JAPANESE SUBTEXT LEGIBILITY
+       The Japanese tagline below each English headline (in .slide-text p)
+       was inheriting only color:#1B2A4F with no halo, so it disappeared
+       into dark areas of the LA city photos (sunset clouds, night sky).
+       Apply the same pale-blue + white-glow halo as the English h2.
+       ============================================================ */
+    .hero-slider .slide-text p {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #1B2A4F !important;
+      text-shadow:
+        1px 1px 1px #BBCBE5,
+        1px -1px 1px #BBCBE5,
+        -1px 1px 1px #BBCBE5,
+        -1px -1px 1px #BBCBE5,
+        0 0 18px #FFFFFF,
+        0 0 8px #FFFFFF;
+    }
+    @media (min-width: 768px) {
+      .hero-slider .slide-text p {
+        font-size: 22px;
+      }
+    }
+
+    /* ============================================================
+       BULLET LIST FIX — hanging indent for inside-positioned bullets
+       Without this, when a long Japanese line wraps, the second line
+       slides under the bullet (●) instead of aligning with the text.
+       This rule pulls the bullet left of the text column so wrapped
+       text aligns cleanly under the first character. Applied to:
+         - Service card lists (li.list-inside)
+         - Director credentials list (li.note — already had similar
+           rule in addon.css; we slightly refine it here for Japanese)
+       ============================================================ */
+    li.list-inside {
+      text-indent: -1.4em;
+      padding-left: 1.4em;
+      line-height: 1.75;
+      margin-top: 0.35rem;
+    }
+    li.list-inside:first-child { margin-top: 0; }
+    /* Slightly tighter indent for director credentials (note class) */
+    li.note {
+      text-indent: -1.1em;
+      padding-left: 1.1em;
+      line-height: 1.75;
+    }
+
+    /* Hero pagination (small bullets, bulletproof-centered at bottom) */
+    .hero-slider .swiper-pagination {
+      position: absolute !important;
+      bottom: 24px !important;
+      /* Bulletproof horizontal centering: pin the element's mid-point
+         to the slider's center. Uses translateX so we don't rely on
+         text-align of a 100%-width parent (which can be overridden
+         by Swiper's internal CSS in some browser/version combos). */
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+      width: auto !important;
+      z-index: 10;
+      text-align: center;
+      pointer-events: auto;
+      display: inline-flex !important;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-slider .swiper-pagination-bullet {
+      width: 7px !important;
+      height: 7px !important;
+      background: rgba(255, 255, 255, 0.55) !important;
+      border: 1px solid rgba(27, 42, 79, 0.35) !important;
+      opacity: 1 !important;
+      margin: 0 !important;
+      transition: background 0.3s, transform 0.3s, border-color 0.3s !important;
+    }
+    .hero-slider .swiper-pagination-bullet-active {
+      background: #1B2A4F !important;
+      border-color: #1B2A4F !important;
+      transform: scale(1.3);
+    }
+  </style>
+
+
+
+</head>
+
+<body class="font-sans" style="scroll-behavior: smooth; overflow-x: hidden;">
+
+  <div id="loading">
+    <div id="intro-logo">
+      <svg viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg" class="intro-mark">
+        <defs>
+          <linearGradient id="iCubeTop" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#3D5485"/>
+            <stop offset="100%" stop-color="#26345C"/>
+          </linearGradient>
+          <linearGradient id="iCubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1B2A4F"/>
+            <stop offset="100%" stop-color="#0A1428"/>
+          </linearGradient>
+          <linearGradient id="iCubeRight" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#26345C"/>
+            <stop offset="100%" stop-color="#1B2A4F"/>
+          </linearGradient>
+        </defs>
+        <g class="icube icube-1" transform="translate(8 4)">
+          <polygon points="0,8 8,12 8,20 0,16" fill="url(#iCubeLeft)"/>
+          <polygon points="16,8 8,12 8,20 16,16" fill="url(#iCubeRight)"/>
+          <polygon points="0,8 8,4 16,8 8,12" fill="url(#iCubeTop)"/>
+        </g>
+        <g class="icube icube-2" transform="translate(28 4)">
+          <polygon points="0,8 8,12 8,20 0,16" fill="url(#iCubeLeft)"/>
+          <polygon points="16,8 8,12 8,20 16,16" fill="url(#iCubeRight)"/>
+          <polygon points="0,8 8,4 16,8 8,12" fill="url(#iCubeTop)"/>
+        </g>
+        <g class="icube icube-3" transform="translate(8 24)">
+          <polygon points="0,8 8,12 8,20 0,16" fill="url(#iCubeLeft)"/>
+          <polygon points="16,8 8,12 8,20 16,16" fill="url(#iCubeRight)"/>
+          <polygon points="0,8 8,4 16,8 8,12" fill="url(#iCubeTop)"/>
+        </g>
+        <g class="icube icube-4" transform="translate(28 24)">
+          <polygon points="0,8 8,12 8,20 0,16" fill="url(#iCubeLeft)"/>
+          <polygon points="16,8 8,12 8,20 16,16" fill="url(#iCubeRight)"/>
+          <polygon points="0,8 8,4 16,8 8,12" fill="url(#iCubeTop)"/>
+        </g>
+        <circle class="igold" cx="44" cy="20" r="1.5" fill="#B8975A"/>
+        <text class="ltext" x="60" y="40"
+              font-family="Cormorant Garamond, Shippori Mincho, serif"
+              font-size="32" font-weight="500" fill="#1B2A4F" letter-spacing="0.5">Axcuria</text>
+      </svg>
+    </div>
+  </div>
+
+
+  <main id="content" class="fade-in">
+
+
+    <header class="h-20 bg-white">
+      <div class="h-1" style="background: #BBCBE5"></div>
+
+      <nav class="relative px-2 py-3 max-w-6xl mx-auto">
+        <div class="mx-auto flex justify-center items-center">
+          <img src="img/logo_trine.svg" class="h-12" alt="Axcuria">
+
+
+          <!--
+        <ul class="hidden md:flex space-x-6">
+          <li><a href="#">AAA</a></li>
+          <li><a href="#">BBB</a></li>
+          <li class="flex relative group">
+              <a href="#" class="mr-1">SUB</a> 
+              <i class="fa-solid fa-chevron-down fa-2xs pt-3"></i>
+              <ul class="absolute bg-white p-3 w-52 top-6 transform scale-0 group-hover:scale-100 transition duration-150 ease-in-out origin-top shadow-lg">
+                <li class="text-sm hover:bg-slate-100 leading-8"><a href="#">ABC</a></li>
+                <li class="text-sm hover:bg-slate-100 leading-8"><a href="#">DEF</a></li>
+              </ul>
+            </li>
+          <li><a href="#">CCC</a></li>
+        </ul>
+        -->
+
+
+          <!-- Mobile menu icon
+          <button id="mobile-icon" class="md:hidden">
+            <i onclick="changeIcon(this)" class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+         -->
+
+        <!-- Mobile menu
+        <div class="md:hidden flex justify-center mt-3 w-full">
+          <div id="mobile-menu" class="mobile-menu absolute top-23 w-full"> 
+            <ul class="bg-gray-100 shadow-lg leading-9 font-bold h-screen">
+              <li class="border-b-2 border-white hover:bg-red-400 hover:text-white pl-4"><a href="https://google.com"
+                  class="block pl-7">Home</a></li>
+              <li class="border-b-2 border-white hover:bg-red-400 hover:text-white pl-4"><a href="#"
+                  class="block pl-7">News</a></li>
+              <li class="border-b-2 border-white hover:bg-red-400 hover:text-white">
+                <a href="#" class="block pl-11">Services <i class="fa-solid fa-chevron-down fa-2xs pt-4"></i></a>
+
+
+                <ul class="bg-white text-gray-800 w-full">
+                  <li class="text-sm leading-8 font-normal hover:bg-slate-200"><a class="block pl-16"
+                      href="#">Webdesign</a></li>
+                  <li class="text-sm leading-8 font-normal hover:bg-slate-200"><a class="block pl-16" href="#">Digital
+                      marketing</a></li>
+                  <li class="text-sm leading-8 font-normal hover:bg-slate-200"><a class="block pl-16" href="#">SEO</a>
+                  </li>
+                  <li class="text-sm leading-8 font-normal hover:bg-slate-200"><a class="block pl-16" href="#">Ad
+                      campaigns</a></li>
+                  <li class="text-sm leading-8 font-normal hover:bg-slate-200"><a class="block pl-16" href="#">UX
+                      Design</a></li>
+                </ul>
+
+              </li>
+              <li class="border-b-2 border-white hover:bg-red-400 hover:text-white pl-4"><a href="#"
+                  class="block pl-7">About</a></li>
+              <li class="border-b-2 border-white hover:bg-red-400 hover:text-white pl-4"><a href="#"
+                  class="block pl-7">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      -->
+
+      </nav>
+    </header>
+
+
+    <!-- start of hero -->
+  <section class="hero-slider hero-style">
+    <div class="swiper-container">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="slide-inner slide-bg-image" data-background="https://images.unsplash.com/photo-1552287454-06c442e1717c?w=1920&q=75&auto=format&fit=crop">
+            <div class="container">
+              <div data-swiper-parallax="300" class="slide-title">
+                <h2 class="text-4xl md:text-7xl font-semibold" style="color:#1B2A4F; text-shadow:
+        1px 1px 1px #BBCBE5,
+        1px -1px 1px #BBCBE5,
+        -1px 1px 1px #BBCBE5,
+        -1px -1px 1px #BBCBE5,
+        0 0 22px #FFF;">Building<br>AI Excellence</h2>
+              </div>
+              <div data-swiper-parallax="400" class="slide-text">
+                <p style="color:#1B2A4F;">AIの力で、ビジネスを次のステージへ<more class=""></more>
+                </p>
+              </div>
+              <div class="clearfix"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="slide-inner slide-bg-image" data-background="https://images.unsplash.com/flagged/photo-1575555201693-7cd442b8023f?w=1920&q=75&auto=format&fit=crop">
+            <div class="container">
+              <div data-swiper-parallax="300" class="slide-title">
+                <h2 class="text-4xl md:text-7xl font-semibold" style="color:#1B2A4F; text-shadow:
+        1px 1px 1px #BBCBE5,
+        1px -1px 1px #BBCBE5,
+        -1px 1px 1px #BBCBE5,
+        -1px -1px 1px #BBCBE5,
+        0 0 22px #FFF;">Reaching<br>New Heights<br>Together</h2>
+              </div>
+              <div data-swiper-parallax="400" class="slide-text">
+                <p style="color:#1B2A4F">共に挑戦し、世界へ羽ばたく<more class=""></more>
+                </p>
+              </div>
+              <div class="clearfix"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="slide-inner slide-bg-image" data-background="https://images.unsplash.com/photo-1492086517200-9393d4eb53bf?w=1920&q=75&auto=format&fit=crop">
+            <div class="container">
+              <div data-swiper-parallax="300" class="slide-title">
+                <h2 class="text-4xl md:text-7xl font-semibold" style="color:#1B2A4F; text-shadow:
+        1px 1px 1px #BBCBE5,
+        1px -1px 1px #BBCBE5,
+        -1px 1px 1px #BBCBE5,
+        -1px -1px 1px #BBCBE5,
+        0 0 22px #FFF;">Precision<br>Cross-Border<br>Strategy</h2>
+              </div>
+              <div data-swiper-parallax="400" class="slide-text">
+                <p style="color:#1B2A4F">最適な戦略を、グローバルの設計図に<more class=""></more>
+                </p>
+              </div>
+              <div class="clearfix"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+
+    <section>
+      <div class="md:max-w-2xl lg:max-w-5xl mx-4 md:mx-auto" >
+        <div class="mt-12 flex justify-center relative">
+          <img src="img/sec_bg.svg" class="mx-auto w-48 md:w-96" data-aos="fade-up">
+          <h2
+            class="absolute inset-0 flex justify-center items-center text-center text-lg md:text-2xl font-semibold drop-shadow-lg shadow-white"
+            style="text-shadow: 1px 1px 1px #FFFFFF;" data-aos="fade-up">
+            AI開発を核とした<br class="block sm:hidden">グローバル成長戦略のパートナー
+          </h2>
+        </div>
+
+        <p class="mb-4 mt-12" data-aos="fade-up" data-aos-delay="10">
+          生成AI・LLM・エージェントを活用した最先端のAIプロダクト開発を中心に、海外進出、シリコンバレー・ブリッジ、クロスボーダーM&Aまで、グローバルでビジネスを成長させるためのケイパビリティをワンストップで提供します。技術と資本、日本と世界を、事業として接続する新世代のグロース・スタジオです。
+        </p>
+        <div id="director" class="mb-12 flex flex-col md:flex-row justify-between gap-8 mt-16 md:mt-2">
+          <div class="flex flex-col self-center">
+            <h2 class="text-lg font-semibold text-center md:text-left" data-aos="fade-up">代表取締役　岩佐 知厚</h2>
+            <img src="img/photo.png" class="twsp my-4 mx-auto" data-aos="fade-up">
+
+            <ul class="list-disc list-inside">
+
+              <li class="mt-2 note"data-aos="fade-up">トヨタ自動車　研究開発・企画(社長賞2回受賞)</li>
+              <li class="note"data-aos="fade-up">米国戦略コンサルティングファーム Strategy&amp; LAオフィス責任者(M&amp;A・戦略)</li>
+              <li class="note"data-aos="fade-up">世界最大級PEファンド KKR　2兆円企業 経営層、戦略責任者</li>
+              <li class="note"data-aos="fade-up">世界最大外資コンサルファーム アクセンチュア AI事業会社2社 代表取締役</li>
+              <li class="note"data-aos="fade-up">UCLA MBA、工学修士(ダブルマスター)</li>
+            </ul>
+            <p class="mt-4"data-aos="fade-up">30年以上の海外経験で、国内外トップ企業のCxOおよび各国政府との交渉を多数リードした、稀有な実務家です。AI事業会社の立ち上げと経営において、ゼロから事業を創出してきた実績を有します。</p>
+          </div>
+          <div data-aos="fade-up">
+            <img src="img/photo.png" class="twpc">
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="px-4 pb-16" style="background: url(img/pattern.png); ">
+      <h2 class="text-lg md:text-2xl font-semibold pt-16 text-center text-slate-600" data-aos="fade-up" data-aos-delay="10">
+        AI×グローバル戦略=事業成長を並走</h2>
+      <p class="text-center pt-2" data-aos="fade-up" data-aos-delay="10">AI開発を中核に、海外進出・シリコンバレー・M&amp;Aを一気通貫で提供する4つのコアサービス
+      </p>
+
+      <div class="max-w-6xl mx-auto pt-4"> 
+        <div class="flex flex-wrap flex-col md:flex-row p-8 gap-4">
+          <div class="w-full md:w-[49%] border rounded-lg bg-white flex flex-row p-8 shadow-xl" data-aos="fade-up"
+            data-aos-delay="0">
+            <div class="pr-8"><img src="img/ph01.svg"></div>
+            <div>
+              <h3 class="text-xl font-semibold">AI開発</h3>
+              <hr>
+              <ul class="mt-4 list-disc">
+                <li class="list-inside">LLM・生成AI・エージェント基盤の企画と実装
+                </li>
+                <li class="list-inside">事業価値に直結するAIプロダクトのフルサイクル開発
+                </li>
+                <li class="list-inside">運用・改善・スケーリングまで一貫した伴走
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="w-full md:w-[49%] border rounded-lg bg-white flex flex-row p-8 shadow-xl" data-aos="fade-up"
+            data-aos-delay="0">
+            <div class="pr-8"><img src="img/ph02.svg"></div>
+            <div>
+              <h3 class="text-xl font-semibold">海外進出支援
+              </h3>
+              <hr>
+              <ul class="mt-4 list-disc">
+                <li class="list-inside">米国・東南アジア・欧州での法人設立と市場参入戦略
+                </li>
+                <li class="list-inside">現地パートナー開拓と初期営業立ち上げ
+                </li>
+                <li class="list-inside">クロスボーダーオペレーションの設計と実装
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="w-full md:w-[49%] border rounded-lg bg-white flex flex-row p-8 shadow-xl" data-aos="fade-up"
+            data-aos-delay="0">
+            <div class="pr-8"><img src="img/ph03.svg"></div>
+            <div>
+              <h3 class="text-xl font-semibold">シリコンバレーブリッジ
+              </h3>
+              <hr>
+              <ul class="mt-4 list-disc">
+                <li class="list-inside">ベイエリア常駐チームによるリアルタイム情報提供
+                </li>
+                <li class="list-inside">最先端スタートアップ・VC・ビッグテックへのアクセス
+                </li>
+                <li class="list-inside">共同開発・投資・買収のディール創出
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="w-full md:w-[49%] border rounded-lg bg-white flex flex-row p-8 shadow-xl" data-aos="fade-up"
+            data-aos-delay="0">
+            <div class="pr-8"><img src="img/ph04.svg"></div>
+            <div>
+              <h3 class="text-xl font-semibold">M&amp;A アドバイザリー
+              </h3>
+              <hr>
+              <ul class="mt-4 list-disc">
+                <li class="list-inside">国内・クロスボーダーM&amp;Aのソーシングと交渉
+                </li>
+                <li class="list-inside">デューデリジェンスとバリュエーション支援
+                </li>
+                <li class="list-inside">PMI(統合後経営)まで一貫した伴走
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <section class="bg-cover bg-center bg-no-repeat h-[550px] mb-24 relative" style="background-image: linear-gradient(135deg, rgba(15,27,51,0.78), rgba(27,42,79,0.82)), url('https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?w=1920&q=75&auto=format&fit=crop');" data-aos="fade-up" data-aos-delay="0">
+      <div class="mawx-w-6xl mx-auto pt-8">
+        <h2 class="mt-12 text-4xl text-white font-bold text-center">ニュース</h2>
+        <div class="flex flex-col justify-center items-center py-4 mx-4" >
+          <p class="max-w-3xl mx-auto text-white mt-6 mb-4 py-3 px-4" style="background-color: rgb(255, 255, 255, 0.3);">
+            2026.04　AIエージェント・スタジオ「FORGE」の提供を開始しました。
+          </p>
+          <p class="max-w-3xl mx-auto text-white mt-2 mb-4 py-3 px-4" style="background-color: rgb(255, 255, 255, 0.3);">
+            2026.03　米国スタートアップ買収アドバイザリー($120Mディール)をクローズしました。
+          </p>
+          <p class="max-w-3xl mx-auto text-white mt-2 mb-4 py-3 px-4" style="background-color: rgb(255, 255, 255, 0.3);">
+            2026.02　代表取締役 岩佐知厚が日経主催AIサミットに登壇しました。
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    </main>
+
+
+  <footer class="mt-20" style="background: url(img/pattern.png);" data-aos="fade-up" data-aos-delay="0">
+    <div class="px-4 pt-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-24 lg:px-8">
+      <div class="grid gap-10 row-gap-6 mb-8 sm:grid-cols-2 md:grid-cols-5">
+        <div class="sm:col-span-2">
+          <a href="index.html" aria-label="Go home" title="Company" class="inline-flex items-center">
+            <img src="img/sec_bg.svg" class="w-8">
+            <span class="ml-2 text-xl font-bold tracking-wide text-gray-800">Axcuria</span>
+          </a>
+          <div class="mt-6 lg:max-w-sm">
+            <p class="text-sm text-gray-800">
+              AI開発を中核に、海外進出、シリコンバレー、クロスボーダーM&amp;Aを一気通貫で提供する、グローバル・グロース・スタジオ。
+            </p>
+          </div>
+        </div>
+        <div class="space-y-2 text-sm sm:col-span-2">
+          <p class="text-base font-bold tracking-wide text-gray-900">Contacts</p>
+          <div class="flex">
+            <p class="mr-1 text-gray-800">Address:</p>
+            <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" aria-label="Our address"
+              title="Our address"
+              class="transition-colors duration-300 text-deep-purple-accent-400 hover:text-deep-purple-800">
+              東京都中央区<br>Palo Alto, California
+            </a>
+          </div>
+        </div>
+        <div>
+          <span class="text-base font-bold tracking-wide text-gray-900">Navigation</span>
+          <ul class="flex flex-col mt-2 space-y-1 text-sm">
+            <li><a href="#director" class="text-gray-800 transition-colors duration-300 hover:text-gray-600">代表取締役</a></li>
+            <li><a href="#" class="text-gray-800 transition-colors duration-300 hover:text-gray-600">サービス</a></li>
+            <li><a href="#" class="text-gray-800 transition-colors duration-300 hover:text-gray-600">ニュース</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="flex flex-col-reverse justify-between pt-5 pb-10 border-t lg:flex-row">
+        <p class="text-sm text-gray-600">
+          © Copyright 2026 Axcuria. All rights reserved.
+        </p>
+        <!--
+        <ul class="flex flex-col mb-3 space-y-2 lg:mb-0 sm:space-y-0 sm:space-x-5 sm:flex-row">
+          <li>
+            <a href="/"
+              class="text-sm text-gray-600 transition-colors duration-300 hover:text-deep-purple-accent-400">Privacy
+              Policy</a>
+          </li>
+          <li>
+            <a href="/"
+              class="text-sm text-gray-600 transition-colors duration-300 hover:text-deep-purple-accent-400">Terms &amp;
+              Conditions</a>
+          </li>
+        </ul>
+        -->
+      </div>
+    </div>
+
+  </footer>
+
+
+  <script>
+    const mobile_icon = document.getElementById('mobile-icon');
+    const mobile_menu = document.getElementById('mobile-menu');
+    const hamburger_icon = document.querySelector("#mobile-icon i");
+
+    function openCloseMenu() {
+      mobile_menu.classList.toggle('block');
+      mobile_menu.classList.toggle('active');
+    }
+
+    function changeIcon(icon) {
+      icon.classList.toggle("fa-xmark");
+    }
+
+    if (mobile_icon && mobile_menu) {
+      mobile_icon.addEventListener('click', openCloseMenu);
+    }
+
+  </script>
+
+
+  <script>
+    // ============================================================
+    // INTRO ANIMATION (smooth FLIP-style):
+    //  Phase 1 (0-2.0s):  cubes assemble at center, wordmark fades in
+    //  Phase 2 (2.0-2.7s): logo holds in place ("settling" beat)
+    //  Phase 3 (2.7-4.1s): logo glides up to the header slot (1.4s)
+    //                      curtain fades out mid-flight so content
+    //                      emerges as the logo lands
+    //  Key fix: transform-origin stays fixed at 50% 50% throughout —
+    //  only the transform value changes, letting the browser smoothly
+    //  interpolate scale + translate without any origin shift "jump".
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function () {
+      const introLogo = document.getElementById('intro-logo');
+      const headerImg = document.querySelector('header img[alt="Axcuria"]');
+      const loadingEl = document.getElementById('loading');
+      const contentEl = document.getElementById('content');
+
+      function fadeOutCurtain() {
+        if (loadingEl) loadingEl.classList.add('is-hidden');
+        if (contentEl) contentEl.classList.add('visible');
+      }
+
+      function finishHandoff() {
+        // Reveal real header logo and remove the flying intro overlay
+        document.body.classList.add('intro-done');
+        setTimeout(function () {
+          if (loadingEl) loadingEl.style.display = 'none';
+        }, 800);
+      }
+
+      function flyToHeader() {
+        if (!introLogo || !headerImg) {
+          fadeOutCurtain();
+          finishHandoff();
+          return;
+        }
+
+        // Force a layout read so the header image is fully measured.
+        // (Use double rAF to be extra safe across browsers.)
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            const t = headerImg.getBoundingClientRect();
+            // Center of the header logo (target landing point)
+            const targetCenterX = t.left + t.width / 2;
+            const targetCenterY = t.top + t.height / 2;
+            // Center of the viewport (where the intro logo currently is)
+            const viewportCenterX = window.innerWidth / 2;
+            const viewportCenterY = window.innerHeight / 2;
+            // Pixel delta to move the logo's center to the target's center
+            const dx = targetCenterX - viewportCenterX;
+            const dy = targetCenterY - viewportCenterY;
+            // Final scale: target rendered height / SVG natural height (60)
+            const scale = t.height / 60;
+
+            // Apply ONLY the transform — no top/left changes, no origin switch.
+            // The browser interpolates from (translate -50% -50% scale 2.5)
+            // to (translate calc(-50% + dx) calc(-50% + dy) scale s) smoothly.
+            introLogo.style.transform =
+              'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(' + scale + ')';
+          });
+        });
+
+        // Curtain begins fading mid-flight (~57% through) so the page
+        // is already visible when the logo lands — feels seamless.
+        setTimeout(fadeOutCurtain, 800);
+
+        // Logo arrives at ~1.4s; immediately swap to the real header logo
+        // and remove the intro overlay shortly after.
+        setTimeout(finishHandoff, 1450);
+      }
+
+      // Phase 1+2 timeline:
+      //  0.35s..1.25s — cubes fade in (4 cubes, 0.30s stagger)
+      //  1.65s — gold dot fades in
+      //  1.80s — wordmark fades in (0.9s)
+      //  2.70s — logo has been fully assembled and "settled"; begin flight
+      setTimeout(flyToHeader, 2700);
+
+      // Backup: force-reveal after 6s if anything goes wrong
+      setTimeout(function () {
+        if (loadingEl && !loadingEl.classList.contains('is-hidden')) {
+          fadeOutCurtain();
+          finishHandoff();
+        }
+      }, 6000);
+    });
+  </script>
+
+
+  <!-- Swiper JS -->
+  <script src='libs/swiper.min.js'></script>
+  <script>
+    // HERO SLIDER
+    var menu = [];
+    jQuery('.swiper-slide').each(function (index) {
+      menu.push(jQuery(this).find('.slide-inner').attr("data-text"));
+    });
+    var interleaveOffset = 0.5;
+    var swiperOptions = {
+      loop: true,
+      speed: 1000,
+      parallax: true,
+      autoplay: {
+        delay: 6500,
+        disableOnInteraction: false,
+      },
+      watchSlidesProgress: true,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+
+      on: {
+        progress: function () {
+          var swiper = this;
+          for (var i = 0; i < swiper.slides.length; i++) {
+            var slideProgress = swiper.slides[i].progress;
+            var innerOffset = swiper.width * interleaveOffset;
+            var innerTranslate = slideProgress * innerOffset;
+            swiper.slides[i].querySelector(".slide-inner").style.transform =
+              "translate3d(" + innerTranslate + "px, 0, 0)";
+          }
+        },
+
+        touchStart: function () {
+          var swiper = this;
+          for (var i = 0; i < swiper.slides.length; i++) {
+            swiper.slides[i].style.transition = "";
+          }
+        },
+
+        setTransition: function (speed) {
+          var swiper = this;
+          for (var i = 0; i < swiper.slides.length; i++) {
+            swiper.slides[i].style.transition = speed + "ms";
+            swiper.slides[i].querySelector(".slide-inner").style.transition =
+              speed + "ms";
+          }
+        }
+      }
+    };
+
+    var swiper = new Swiper(".swiper-container", swiperOptions);
+
+    // DATA BACKGROUND IMAGE
+    var sliderBgSetting = $(".slide-bg-image");
+    sliderBgSetting.each(function (indx) {
+      if ($(this).attr("data-background")) {
+        $(this).css("background-image", "url(" + $(this).data("background") + ")");
+      }
+    });
+
+  </script>
+
+
+  <!-- Tailwind Elements -->
+
+  <!-- <script src="https://cdn.jsdelivr.net/npm/tw-elements/dist/js/index.min.js"></script>-->
+  <!-- AOS init -->
+  <script src="common/js/global-navigation.js"></script>
+  <script src="libs/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+  <script>
+    const pagetopBtn = document.querySelector('#page-top');
+    if (pagetopBtn) {
+      pagetopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+    }
+  </script>
+</body>
+
+
+</html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60">
+  <defs>
+    <linearGradient id="ctop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3D5485"/>
+      <stop offset="100%" stop-color="#26345C"/>
+    </linearGradient>
+    <linearGradient id="cleft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B2A4F"/>
+      <stop offset="100%" stop-color="#0A1428"/>
+    </linearGradient>
+    <linearGradient id="cright" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#26345C"/>
+      <stop offset="100%" stop-color="#1B2A4F"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 6)">
+    <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+    <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+    <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+  </g>
+  <g transform="translate(28 6)">
+    <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+    <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+    <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+  </g>
+  <g transform="translate(8 26)">
+    <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+    <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+    <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+  </g>
+  <g transform="translate(28 26)">
+    <polygon points="0,8 8,12 8,20 0,16" fill="url(#cleft)"/>
+    <polygon points="16,8 8,12 8,20 16,16" fill="url(#cright)"/>
+    <polygon points="0,8 8,4 16,8 8,12" fill="url(#ctop)"/>
+  </g>
+  <circle cx="44" cy="22" r="1.5" fill="#B8975A" opacity="0.9"/>
+  <text x="60" y="40" font-family="Cormorant Garamond, Shippori Mincho, serif"
+        font-size="32" font-weight="500" fill="#1B2A4F" letter-spacing="0.5">Axcuria</text>
+</svg>
